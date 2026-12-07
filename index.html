@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portafolio de Juan Sebastián Gutiérrez Mayorga: ingeniería de software, desarrollo web y diseño multimedia en Bogotá, Colombia.">
+<meta name="theme-color" content="#101010">
+<title>Juan Sebastián Gutiérrez | Software & Diseño Digital</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="#inicio"><span class="brand-mark">JS</span><span>Juan Sebastián<small>Software · Diseño digital</small></span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+      <a href="#proyectos">Proyectos</a><a href="#diseno">Diseño</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a>
+      <a class="nav-cta" href="assets/cv/CV_Juan_Sebastian_Gutierrez_Mayorga_Actualizado.pdf" target="_blank" rel="noopener">Ver CV ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Bogotá, Colombia · Portafolio personal</div>
+        <h1>Diseño con intención.<br><span>Desarrollo con lógica.</span></h1>
+        <p class="hero-copy">Soy Juan Sebastián, estudiante de Ingeniería de Software y técnico en Diseño e Integración Multimedia. Me interesa crear experiencias digitales donde el diseño visual y la tecnología trabajen juntos.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#proyectos">Explorar proyectos <span>↘</span></a>
+          <a class="btn btn-secondary" href="assets/cv/CV_Juan_Sebastian_Gutierrez_Mayorga_Actualizado.pdf" target="_blank" rel="noopener">Descargar hoja de vida ↗</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Identidad visual con iniciales JS">
+        <div class="hero-card-top"><span>PORTAFOLIO / 2026</span><span>01 — 05</span></div>
+        <div class="monogram">JS.</div>
+        <div class="hero-card-bottom"><div><strong>Juan Sebastián Gutiérrez</strong><span>Software engineering student · Multimedia design</span></div><span class="available">OPEN TO OPPORTUNITIES</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>Software</strong><span>Ingeniería en formación · UMB</span></div>
+      <div class="stat"><strong>Multimedia</strong><span>Técnico · SENA</span></div>
+      <div class="stat"><strong>Web + UI</strong><span>Diseño, estructura y desarrollo frontend</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="proyectos">
+  <div class="container">
+    <div class="section-head">
+      <div><div class="eyebrow">01 / Trabajo seleccionado</div><h2>Proyectos que<br>convierten ideas en experiencias.</h2></div>
+      <p class="section-intro">Una selección de proyectos académicos, desarrollos personales y prototipos interactivos. Cada uno muestra una parte distinta de mi proceso: lógica, diseño, interacción y resolución de problemas.</p>
+    </div>
+    <div class="project-grid">
+      <article class="project-card">
+        <div class="project-art project-art--forest"><span class="forest-moon"></span><span class="forest-tree t1"></span><span class="forest-tree t2"></span><span class="forest-tree t3"></span><span class="forest-portal"></span><span class="art-label">UNITY 3D / GAMEPLAY PROTOTYPE</span></div>
+        <div class="project-body">
+          <div class="project-top"><h3>El Reino de las Sombras</h3><span class="pill">Proyecto académico</span></div>
+          <p>Prototipo 3D en Unity con combate, IA de jefe, esquiva, parry, animaciones, interacciones y soporte para mando.</p>
+          <div class="tags"><span>Unity 2022 LTS</span><span>C#</span><span>Gameplay</span><span>Enemy AI</span></div>
+          <div class="project-links"><a href="proyectos/reino.html">Ver proyecto ↗</a><a href="https://github.com/Juan113-web" target="_blank" rel="noopener">Mi GitHub ↗</a></div>
+          <div class="project-note">Vista visual conceptual; el proyecto original es una aplicación de escritorio Unity, no una demo WebGL.</div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-art project-art--finance"><div class="finance-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="art-label">PERSONAL FINANCE / WEB APP</span></div>
+        <div class="project-body">
+          <div class="project-top"><h3>Mis Finanzas</h3><span class="pill">Prototipo funcional</span></div>
+          <p>Panel para registrar ingresos y gastos, revisar el balance y visualizar los movimientos por categoría. Guarda los datos en el navegador.</p>
+          <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>LocalStorage</span></div>
+          <div class="project-links"><a href="proyectos/finanzas.html">Abrir demo ↗</a></div>
+          <div class="project-note">Prototipo de portafolio basado en la idea del proyecto académico de finanzas; personaliza los datos y reglas antes de presentarlo como entrega propia.</div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-art project-art--web">
+          <img src="https://raw.githubusercontent.com/Juan113-web/taller-html5-css-pixelforge/main/desktop.png" alt="Captura real del sitio PixelForge Studio" loading="lazy">
+        </div>
+        <div class="project-body">
+          <div class="project-top"><h3>PixelForge Studio</h3><span class="pill">Repositorio público</span></div>
+          <p>Sitio web de una agencia ficticia, desarrollado con HTML5 semántico y CSS responsivo. Incluye Flexbox, navegación y formulario accesible.</p>
+          <div class="tags"><span>HTML5</span><span>CSS3</span><span>Flexbox</span><span>Responsive</span></div>
+          <div class="project-links"><a href="https://github.com/Juan113-web/taller-html5-css-pixelforge" target="_blank" rel="noopener">Ver repositorio ↗</a><a href="https://raw.githubusercontent.com/Juan113-web/taller-html5-css-pixelforge/main/desktop.png" target="_blank" rel="noopener">Ver captura ↗</a></div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-art project-art--web">
+          <div class="browser-window"><div class="browser-top"><i></i><i></i><i></i></div><div class="browser-content"><b>Planea tu viaje.</b><span>FETCH API · ASYNC / AWAIT</span><div class="browser-lines" style="width:65%"></div><div class="browser-lines" style="width:85%"></div><div class="browser-button"></div></div></div>
+        </div>
+        <div class="project-body">
+          <div class="project-top"><h3>Planea tu viaje</h3><span class="pill">Repositorio público</span></div>
+          <p>Aplicación académica con validación de formularios y consulta del clima mediante Fetch API, async/await, control de errores y timeout.</p>
+          <div class="tags"><span>JavaScript</span><span>DOM</span><span>Fetch API</span><span>Open-Meteo</span></div>
+          <div class="project-links"><a href="proyectos/clima.html">Abrir demo ↗</a><a href="https://github.com/Juan113-web/guia06-dom-fetch" target="_blank" rel="noopener">Ver repositorio ↗</a></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="section-head" style="margin-top:54px">
+      <div><div class="eyebrow">02 / Laboratorio</div><h2>Pequeños productos,<br>problemas reales.</h2></div>
+      <p class="section-intro">Prototipos creados para explorar interacciones y resolver necesidades concretas. Son ejercicios ampliables: el código y las funcionalidades se pueden personalizar.</p>
+    </div>
+    <div class="project-grid">
+      <article class="project-card"><div class="project-art project-art--finance"><div class="finance-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="art-label">CUBE TIMER / PRACTICE TOOL</span></div><div class="project-body"><div class="project-top"><h3>CubeTimer</h3><span class="pill">Prototipo</span></div><p>Cronómetro para practicar cubo Rubik, generar mezclas aleatorias y guardar mejores tiempos y promedio de cinco.</p><div class="tags"><span>JavaScript</span><span>Keyboard Events</span><span>LocalStorage</span></div><div class="project-links"><a href="proyectos/cubetimer.html">Abrir demo ↗</a></div></div></article>
+      <article class="project-card"><div class="project-art project-art--web"><div class="browser-window"><div class="browser-top"><i></i><i></i><i></i></div><div class="browser-content"><b>Sales Lab.</b><span>CONVERSATION PRACTICE</span><div class="browser-lines"></div><div class="browser-lines" style="width:70%"></div><div class="browser-button"></div></div></div></div><div class="project-body"><div class="project-top"><h3>Simulador de objeciones</h3><span class="pill">Prototipo</span></div><p>Práctica de conversaciones comerciales con escenarios, espacio para responder y retroalimentación mediante una rúbrica sencilla.</p><div class="tags"><span>JavaScript</span><span>UX</span><span>Sales</span></div><div class="project-links"><a href="proyectos/ventas.html">Abrir demo ↗</a></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="diseno">
+  <div class="container">
+    <div class="section-head">
+      <div><div class="eyebrow">03 / Diseño multimedia</div><h2>Una mirada visual<br>que acompaña al código.</h2></div>
+      <p class="section-intro">Mi formación en Diseño e Integración Multimedia me permite pensar en composición, jerarquía visual, identidad y claridad de comunicación, además de la parte técnica.</p>
+    </div>
+    <div class="design-grid">
+      <article class="design-card"><img src="assets/img/cafe-aurora.svg" alt="Concepto de identidad visual para Café Aurora"><div><h3>Café Aurora</h3><p>Concepto de identidad visual · Marca, tono y composición</p></div></article>
+      <article class="design-card"><img src="assets/img/festival-urbano.svg" alt="Afiche conceptual para Festival Urbano"><div><h3>Festival Urbano</h3><p>Diseño de afiche · Tipografía y jerarquía gráfica</p></div></article>
+      <article class="design-card"><img src="assets/img/nova-landing.svg" alt="Diseño conceptual de landing page para NOVA"><div><h3>NOVA / Landing page</h3><p>Concepto UI · Servicio digital y experiencia web</p></div></article>
+    </div>
+    <p class="disclaimer">Las tres piezas son ejercicios conceptuales creados para este portafolio. No se presentan como trabajos para clientes ni como experiencia laboral.</p>
+  </div>
+</section>
+
+<section class="section" id="sobre-mi">
+  <div class="container">
+    <div class="section-head"><div><div class="eyebrow">04 / Perfil</div><h2>Diseño, tecnología<br>y comunicación.</h2></div><p class="section-intro">Me gusta entender el problema, organizar la información y construir una solución clara para quien la utiliza.</p></div>
+    <div class="two-col">
+      <div class="about-panel">
+        <h3>Hola, soy Juan Sebastián.</h3>
+        <p>Actualmente estudio Ingeniería de Software en la Universidad Manuela Beltrán y soy Técnico en Diseño e Integración Multimedia del SENA. Busco seguir creciendo en desarrollo web y diseño de experiencias digitales.</p>
+        <p>Mi experiencia en ventas y atención al cliente también me ha enseñado a escuchar, comunicar ideas, entender necesidades y trabajar con objetivos.</p>
+        <div class="about-points"><div class="about-point"><b>Enfoque</b><span>Frontend · UI/UX · Multimedia</span></div><div class="about-point"><b>Ubicación</b><span>Bogotá, Colombia</span></div><div class="about-point"><b>Idiomas</b><span>Español · Inglés B1</span></div><div class="about-point"><b>GitHub</b><span>Juan113-web</span></div></div>
+      </div>
+      <div>
+        <div class="eyebrow">Experiencia reciente</div>
+        <div class="timeline" style="margin-top:18px">
+          <div class="timeline-item"><h3>Asesor de ventas por call center — GPN / Claro</h3><div class="date">ACTUALIDAD · 3 MESES</div><p>Asesoría comercial en tecnología y telecomunicaciones, identificación de necesidades y manejo de objeciones.</p></div>
+          <div class="timeline-item"><h3>Asesor Comercial Call Center — IBR Latam</h3><div class="date">MAY. 2026 — JUL. 2026</div><p>Ventas telefónicas, seguimiento a clientes potenciales, CRM e indicadores de desempeño.</p></div>
+          <div class="timeline-item"><h3>Asesor Comercial — Tienda de cubos Rubik</h3><div class="date">DIC. 2025 — ENE. 2026</div><p>Asesoría personalizada, ventas, caja e inventario básico.</p></div>
+          <div class="timeline-item"><h3>Mesero y Auxiliar de Mesa — La Gran Parrilla Boyacense</h3><div class="date">ENE. 2025 — JUN. 2025</div><p>Atención al cliente y coordinación de servicio en un entorno de alto flujo.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="eyebrow" style="margin:35px 0 15px">Herramientas y habilidades</div>
+    <div class="skills"><div class="skill">HTML5 · CSS3</div><div class="skill">JavaScript · DOM</div><div class="skill">Fetch API · Async/Await</div><div class="skill">C# · Unity 3D</div><div class="skill">Git · GitHub</div><div class="skill">Diseño multimedia</div><div class="skill">Comunicación y ventas</div><div class="skill">Resolución de problemas</div></div>
+  </div>
+</section>
+
+<section class="section" id="contacto">
+  <div class="container">
+    <div class="contact-panel">
+      <div><div class="eyebrow" style="color:#5b4100">05 / Contacto</div><h2>¿Hablamos de<br>una oportunidad?</h2><p>Estoy interesado en seguir aprendiendo y aportar en proyectos de desarrollo web, diseño digital y experiencias de usuario.</p></div>
+      <div><a class="btn" href="mailto:sebgutierrez11@gmail.com">Escríbeme ↗</a><p style="font-size:.78rem;margin-top:12px;color:#3e320f">324 155 9371 · Bogotá, Colombia</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="container footer-inner"><span>© <span id="year"></span> Juan Sebastián Gutiérrez Mayorga</span><span><a href="https://github.com/Juan113-web" target="_blank" rel="noopener">GitHub ↗</a> · Hecho con HTML, CSS y JavaScript</span></div></footer>
+<script src="script.js"></script>
+</body>
+</html>

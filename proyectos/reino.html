@@ -1,0 +1,27 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>El Reino de las Sombras | Juan Sebastián</title><link rel="stylesheet" href="../styles.css"></head><body>
+<header class="site-header"><div class="container nav-wrap"><a class="brand" href="../index.html"><span class="brand-mark">JS</span><span>Juan Sebastián<small>Proyecto Unity 3D</small></span></a><a class="demo-back" href="../index.html#proyectos">← Volver al portafolio</a></div></header>
+<main class="container"><section class="demo-hero"><div class="eyebrow">PROYECTO ACADÉMICO · UNITY 2022.3.62F1 LTS</div><h1>El Reino de<br>las Sombras.</h1><p>Un prototipo de acción y aventura en tercera persona. El jugador controla a Ian durante la primera noche en un bosque oscuro y se enfrenta a El Vigilante, un jefe que persigue, prepara ataques y puede ser contrarrestado con esquiva o parry.</p></section>
+<div class="game-scene"><span class="game-moon"></span><span class="game-tree one"></span><span class="game-tree two"></span><span class="game-tree three"></span><span class="game-gate"></span><span class="game-caption">VISTA VISUAL CONCEPTUAL · NOCHE 1 / EL BOSQUE DEL MIEDO</span></div>
+<div class="notice"><b>Importante:</b> esta página presenta el proyecto y sus sistemas. El ZIP entregado contiene el proyecto fuente de Unity para Windows; todavía no incluye una compilación WebGL ni un ejecutable probado en navegador, por lo que no es posible jugarlo directamente desde esta página.</div>
+<div class="demo-grid" style="margin:18px 0"><div class="metric"><span>Motor</span><strong>Unity 3D</strong></div><div class="metric"><span>Personajes</span><strong>Ian + Vigilante</strong></div><div class="metric"><span>Plataforma objetivo</span><strong>Windows x64</strong></div></div>
+<div class="form-row">
+<section class="demo-card"><h2>Sistemas implementados</h2><ul><li>Movimiento de personaje y cámara de tercera persona.</li><li>Combate con espada y tiempo de impacto sincronizado.</li><li>IA del jefe: persecución, preparación de ataque y contraataque.</li><li>Esquiva y parry con ventana de tiempo.</li><li>Objetos destructibles, cofre, fragmento de recuerdo y portal.</li><li>Efectos de fuego, lluvia y portal violeta.</li><li>HUD, corazones y barra de vida del jefe.</li><li>Soporte para teclado, ratón y mando XInput.</li></ul></section>
+<section class="demo-card"><h2>Controles</h2><table class="data-table"><tbody><tr><td><b>WASD</b></td><td>Mover a Ian</td></tr><tr><td><b>Ratón</b></td><td>Girar cámara</td></tr><tr><td><b>Clic / J</b></td><td>Atacar</td></tr><tr><td><b>Espacio</b></td><td>Esquivar</td></tr><tr><td><b>Q</b></td><td>Parry</td></tr><tr><td><b>E</b></td><td>Interactuar</td></tr><tr><td><b>ESC</b></td><td>Pausar</td></tr><tr><td><b>R</b></td><td>Reiniciar tras caer</td></tr></tbody></table></section>
+</div>
+<section class="demo-card" style="margin-top:14px"><h2>Fragmento de lógica de la IA</h2><p style="color:#777;font-size:.8rem">Extracto del script EnemyAI.cs incluido en el proyecto fuente: el jefe comprueba la distancia, prepara su ataque y permite responder con esquiva o parry.</p><pre class="code-preview"><code>if (distance > attackRange)
+{
+    if (distance <= chaseRange)
+    {
+        SetMoving(true);
+        transform.position = Vector3.MoveTowards(
+            transform.position, destination,
+            moveSpeed * Time.deltaTime);
+    }
+}
+else if (Time.time >= nextAttackTime)
+{
+    telegraphing = true;
+    windupTimer = attackWindup;
+}</code></pre></section>
+<section class="demo-card" style="margin-top:14px"><h2>Cómo abrir el proyecto</h2><ol><li>Descomprimir el archivo del proyecto Unity.</li><li>Abrir Unity Hub y seleccionar la carpeta <b>ElReinoDeLasSombras_Unity3D</b>.</li><li>Usar Unity <b>2022.3.62f1 LTS</b>.</li><li>Esperar la importación de dependencias y recursos.</li><li>Abrir la escena generada y pulsar Play.</li></ol><p style="color:#777;font-size:.8rem">El proyecto fuente se conserva en el ZIP original. Por su tamaño y por incluir un archivo Blender superior al límite de 100 MB por archivo, requiere preparar Git LFS o un alojamiento de archivos antes de publicarlo en GitHub.</p><a class="btn btn-primary" href="mailto:sebgutierrez11@gmail.com?subject=Proyecto%20El%20Reino%20de%20las%20Sombras">Solicitar archivos del proyecto ↗</a></section>
+</main></body></html>
