@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mis Finanzas · Demo</title>
+<style>
+:root{--bg:#f4f8f6;--ink:#10231b;--muted:#5b6f66;--acc:#14805e;--card:#fff;--line:#dbe6e0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1511;--ink:#e8f3ee;--muted:#9bb2a8;--card:#13211b;--line:#223a2f;--acc:#2fc48f;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px}a{color:var(--acc)}
+.bal{background:var(--acc);color:#fff;border-radius:18px;padding:22px;margin:12px 0}.bal b{display:block;font-size:34px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.row div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+form{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;margin:14px 0}@media(max-width:560px){form{grid-template-columns:1fr 1fr}}
+input,select,button{font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{background:var(--acc);color:#fff;border:0;font-weight:700;cursor:pointer}
+ul{list-style:none;padding:0}li{display:flex;justify-content:space-between;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:6px 0}
+.g{color:#d33}.i{color:var(--acc)}li span.x{cursor:pointer;color:var(--muted)}
+.cat{margin:6px 0;font-size:14px}.cat i{display:block;height:8px;border-radius:4px;background:var(--acc);margin-top:3px}
+</style></head><body><main>
+<p><a href="index.html">← Portafolio</a></p>
+<h1>Mis Finanzas</h1><p style="color:var(--muted)">Demo interactiva: registra ingresos y gastos. Los datos se guardan solo en tu navegador.</p>
+<div class="bal">Balance<b id="bal">$0</b></div>
+<div class="row"><div>Ingresos<b class="i" id="in" style="display:block;font-size:20px">$0</b></div><div>Gastos<b class="g" id="out" style="display:block;font-size:20px">$0</b></div></div>
+<form id="f"><input id="d" placeholder="Descripción" required><input id="m" type="number" min="1" placeholder="Monto" required>
+<select id="t"><option value="g">Gasto</option><option value="i">Ingreso</option></select>
+<select id="c"><option>Comida</option><option>Transporte</option><option>Estudio</option><option>Ocio</option><option>Otros</option></select>
+<button>Agregar</button></form>
+<h3>Gastos por categoría</h3><div id="cats"></div>
+<h3>Movimientos</h3><ul id="l"></ul>
+<script>
+let a=[];try{a=JSON.parse(localStorage.getItem("mf")||"[]")}catch(e){}
+if(!a.length)a=[{d:"Salario",m:1500000,t:"i",c:"Otros"},{d:"Almuerzo",m:18000,t:"g",c:"Comida"},{d:"Transmilenio",m:12000,t:"g",c:"Transporte"}];
+const $=i=>document.getElementById(i),$$=n=>"$"+n.toLocaleString("es-CO");
+function r(){const I=a.filter(x=>x.t=="i").reduce((s,x)=>s+x.m,0),G=a.filter(x=>x.t=="g").reduce((s,x)=>s+x.m,0);
+$("bal").textContent=$$(I-G);$("in").textContent=$$(I);$("out").textContent=$$(G);
+const c={};a.filter(x=>x.t=="g").forEach(x=>c[x.c]=(c[x.c]||0)+x.m);
+$("cats").innerHTML=Object.entries(c).map(([k,v])=>'<div class="cat">'+k+" · "+$$(v)+'<i style="width:'+Math.round(v/G*100)+'%"></i></div>').join("")||"<p>Sin gastos aún.</p>";
+$("l").innerHTML=a.map((x,k)=>'<li><span>'+x.d.replace(/</g,"&lt;")+" <small>("+x.c+')</small></span><span class="'+x.t+'">'+(x.t=="g"?"-":"+")+$$(x.m)+' <span class="x" data-k="'+k+'">✕</span></span></li>').join("");
+try{localStorage.setItem("mf",JSON.stringify(a))}catch(e){}}
+$("f").onsubmit=e=>{e.preventDefault();a.unshift({d:$("d").value,m:+$("m").value,t:$("t").value,c:$("c").value});e.target.reset();r()};
+$("l").onclick=e=>{if(e.target.dataset.k){a.splice(+e.target.dataset.k,1);r()}};r();
+</script></main></body></html>

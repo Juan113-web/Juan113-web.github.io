@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CubeTimer · Cronómetro para cubo Rubik</title>
+<style>
+:root{--bg:#fafaf7;--ink:#14130f;--muted:#6b675a;--acc:#f5a300;--card:#fff;--line:#e4e1d6;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root{--bg:#0f0e0b;--ink:#f3f1e8;--muted:#a8a496;--card:#1a1913;--line:#2d2b22;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",sans-serif;text-align:center}
+main{max-width:640px;margin:0 auto;padding:24px 16px}
+h1{margin:8px 0 4px}h1 span{color:var(--acc)}p{color:var(--muted)}
+#scr{font-family:ui-monospace,Consolas,monospace;font-size:17px;background:var(--card);border:1px solid var(--line);padding:12px;border-radius:12px;margin:18px 0}
+#pad{user-select:none;border-radius:20px;padding:56px 10px;margin:10px 0;background:var(--card);border:2px solid var(--line);cursor:pointer;touch-action:manipulation}
+#pad.ready{border-color:#2e9e4f}#pad.hold{border-color:#d33}#pad.run{border-color:var(--acc)}
+#t{font-size:clamp(52px,16vw,92px);font-weight:800;font-family:ui-monospace,Consolas,monospace}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}.stats b{display:block;font-size:20px}
+button{font:inherit;padding:9px 16px;border-radius:10px;border:2px solid var(--acc);background:var(--acc);color:#14130f;font-weight:700;cursor:pointer;margin:4px}
+button.o{background:transparent;color:var(--ink)}
+ol{text-align:left;padding-left:34px;font-family:ui-monospace,Consolas,monospace;max-height:220px;overflow:auto}
+</style></head><body><main><p><a href="index.html">← Portafolio</a></p>
+<h1>Cube<span>Timer</span></h1>
+<p>Mantén ESPACIO (o toca el panel) hasta que se ponga en verde, suelta para empezar y presiona de nuevo para parar.</p>
+<div id="scr"></div>
+<div id="pad" tabindex="0"><div id="t">0.00</div><div id="m">Listo</div></div>
+<button id="nw" class="o">Nueva mezcla</button><button id="cl" class="o">Borrar tiempos</button>
+<div class="stats"><div><b id="b">–</b>mejor</div><div><b id="a5">–</b>promedio de 5</div><div><b id="n">0</b>resueltos</div></div>
+<ol id="l"></ol>
+<script>
+const $=id=>document.getElementById(id);
+let times=[],st=0,raf=0,state="idle",holdAt=0,sc="";
+try{times=JSON.parse(localStorage.getItem("ct")||"[]")}catch(e){}
+function scramble(){const f=["R","L","U","D","F","B"],o={R:"L",L:"R",U:"D",D:"U",F:"B",B:"F"},s=[];let p="";
+ while(s.length<20){const x=f[Math.random()*6|0];if(x===p||o[x]===p&&s.length&&s[s.length-2]===x)continue;p=x;s.push(x+["","'","2"][Math.random()*3|0])}
+ sc=s.join(" ");$("scr").textContent=sc}
+const fmt=ms=>(ms/1000).toFixed(2);
+function avg5(){if(times.length<5)return null;const a=times.slice(-5).sort((x,y)=>x-y);return(a[1]+a[2]+a[3])/3}
+function draw(){$("b").textContent=times.length?fmt(Math.min(...times)):"–";const a=avg5();$("a5").textContent=a?fmt(a):"–";$("n").textContent=times.length;
+ $("l").innerHTML=times.slice().reverse().map(t=>"<li>"+fmt(t)+"</li>").join("");
+ try{localStorage.setItem("ct",JSON.stringify(times))}catch(e){}}
+function tick(){$("t").textContent=fmt(performance.now()-st);raf=requestAnimationFrame(tick)}
+function down(){if(state==="run"){cancelAnimationFrame(raf);const d=performance.now()-st;times.push(d);$("t").textContent=fmt(d);state="done";$("pad").className="";$("m").textContent="Listo";draw();scramble();return}
+ if(state==="idle"||state==="done"){state="hold";holdAt=performance.now();$("pad").className="hold";$("m").textContent="Mantén…";setTimeout(()=>{if(state==="hold"){state="ready";$("pad").className="ready";$("m").textContent="¡Suelta!"}},400)}}
+function up(){if(state==="ready"){state="run";st=performance.now();$("pad").className="run";$("m").textContent="Resolviendo…";tick()}else if(state==="hold"){state="idle";$("pad").className="";$("m").textContent="Listo"}else if(state==="done"){state="idle"}}
+addEventListener("keydown",e=>{if(e.code==="Space"&&!e.repeat){e.preventDefault();down()}});
+addEventListener("keyup",e=>{if(e.code==="Space")up()});
+$("pad").addEventListener("pointerdown",e=>{e.preventDefault();down()});$("pad").addEventListener("pointerup",up);
+$("nw").onclick=scramble;$("cl").onclick=()=>{times=[];draw()};
+scramble();draw();
+</script></main></body></html>

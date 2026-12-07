@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Simulador de objeciones de ventas</title>
+<style>
+:root{--bg:#fafaf7;--ink:#14130f;--muted:#6b675a;--acc:#f5a300;--card:#fff;--line:#e4e1d6;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root{--bg:#0f0e0b;--ink:#f3f1e8;--muted:#a8a496;--card:#1a1913;--line:#2d2b22;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",sans-serif}
+main{max-width:680px;margin:0 auto;padding:24px 16px}h1 span{color:var(--acc)}p{color:var(--muted)}
+.bub{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:14px;padding:16px;margin:14px 0;font-size:18px}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer}
+.opt:hover{border-color:var(--acc)}.opt.ok{border-color:#2e9e4f}.opt.no{border-color:#d33}
+.fb{margin:12px 0;padding:12px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.btn{font:inherit;font-weight:700;padding:10px 20px;border-radius:10px;border:2px solid var(--acc);background:var(--acc);color:#14130f;cursor:pointer}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+</style></head><body><main><p><a href="index.html">← Portafolio</a></p>
+<h1>Simulador de <span>objeciones</span></h1>
+<p>Practica cómo responder a las objeciones más comunes de un cliente en una llamada de ventas de tecnología.</p>
+<div class="bar"><i id="pr"></i></div><div id="app"></div>
+<script>
+const Q=[
+{c:"“Está muy caro, en otra empresa me ofrecen algo más barato.”",o:["Entonces le recomiendo que se vaya con la otra empresa.","Entiendo. ¿Qué plan le ofrecen y qué incluye? Así comparamos beneficios como velocidad, cobertura y soporte.","Pero este es el mejor precio del mercado, no hay nada más barato."],r:1,e:"Primero se valida al cliente y se hacen preguntas para comparar valor, no solo precio."},
+{c:"“Déjeme pensarlo y yo lo llamo después.”",o:["Claro, cuando quiera nos llama.","¿Qué parte le genera duda? Si me cuenta, le aclaro ahora mismo y, si prefiere, agendamos una llamada para mañana.","Esta oferta se acaba hoy, decídase ya."],r:1,e:"Detrás de “lo pienso” hay una duda concreta. Se indaga y se deja un siguiente paso agendado."},
+{c:"“Ya tengo servicio y estoy conforme.”",o:["Me alegra. ¿Qué es lo que más valora de su servicio actual? Así veo si podemos mejorarle algo.","Su servicio seguro es malo, el nuestro es mejor.","Entonces no le interesa, gracias."],r:0,e:"Se respeta lo que tiene el cliente y se identifica una necesidad antes de ofrecer."},
+{c:"“No confío en comprar por teléfono.”",o:["Es la forma en que vendemos, no hay otra.","Tiene razón en ser cuidadoso. Le puedo enviar la oferta por escrito y usted verifica todo antes de aceptar.","Confíe en mí, no pasa nada."],r:1,e:"La confianza se construye con transparencia y respaldo escrito."},
+{c:"“No tengo tiempo ahora.”",o:["Solo serán dos minutos, escúcheme.","Perfecto, no le quito su tiempo. ¿A qué hora de hoy o mañana le queda mejor que lo llame?","Está bien, adiós."],r:1,e:"Se respeta el tiempo y se agenda una hora concreta de rellamada."}];
+let i=0,s=0;const app=document.getElementById("app");
+function show(){document.getElementById("pr").style.width=(i/Q.length*100)+"%";
+ if(i>=Q.length){app.innerHTML='<div class="bub"><b>Resultado: '+s+' de '+Q.length+'</b><br>'+(s>=4?"¡Excelente manejo de objeciones!":s>=3?"Buen nivel, sigue practicando.":"Repasa las explicaciones y vuelve a intentarlo.")+'</div><button class="btn" id="rs">Reintentar</button>';document.getElementById("rs").onclick=()=>{i=0;s=0;show()};return}
+ const q=Q[i];app.innerHTML='<div class="bub">'+q.c+'</div>'+q.o.map((t,k)=>'<button class="opt" data-k="'+k+'">'+t+'</button>').join("")+'<div id="fb"></div>';
+ app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;app.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.k===q.r)x.classList.add("ok")});
+  if(k===q.r)s++;else b.classList.add("no");
+  document.getElementById("fb").innerHTML='<div class="fb">'+(k===q.r?"✅ ¡Correcto! ":"❌ No es la mejor. ")+q.e+'</div><button class="btn" id="nx">'+(i===Q.length-1?"Ver resultado":"Siguiente")+'</button>';
+  document.getElementById("nx").onclick=()=>{i++;show()}})}
+show();
+</script></main></body></html>
