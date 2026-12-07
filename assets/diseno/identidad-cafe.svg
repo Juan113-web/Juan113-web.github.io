@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<rect width="800" height="500" fill="#f3ead9"/>
+<g transform="translate(70,70)">
+<circle cx="110" cy="110" r="110" fill="#3b2418"/>
+<path d="M40 150 L95 70 L125 112 L145 88 L185 150 Z" fill="#c9893f"/>
+<path d="M95 70 L108 88 L82 88 Z" fill="#f3ead9"/>
+<ellipse cx="110" cy="168" rx="26" ry="15" fill="#f3ead9"/><path d="M110 154 Q100 168 110 182" stroke="#3b2418" stroke-width="3" fill="none"/>
+</g>
+<text x="70" y="345" fill="#3b2418" font-family="Georgia,serif" font-size="46" font-weight="bold">Café Montaña</text>
+<text x="72" y="378" fill="#7a5a3f" font-family="Georgia,serif" font-size="18" font-style="italic">Origen Huila · tostado artesanal</text>
+<g font-family="Arial,sans-serif" font-size="13" fill="#3b2418">
+<rect x="72" y="410" width="54" height="54" rx="8" fill="#3b2418"/><rect x="136" y="410" width="54" height="54" rx="8" fill="#c9893f"/><rect x="200" y="410" width="54" height="54" rx="8" fill="#6f8f5a"/><rect x="264" y="410" width="54" height="54" rx="8" fill="#f3ead9" stroke="#3b2418"/>
+</g>
+<g transform="translate(430,70) rotate(-4)">
+<rect width="320" height="190" rx="12" fill="#3b2418"/>
+<circle cx="60" cy="60" r="32" fill="#c9893f"/><path d="M38 76 L58 46 L70 62 L78 52 L92 76 Z" fill="#3b2418"/>
+<text x="110" y="58" fill="#f3ead9" font-family="Georgia,serif" font-size="24" font-weight="bold">Café Montaña</text>
+<text x="110" y="80" fill="#c9893f" font-family="Arial,sans-serif" font-size="12">TOSTADORES DESDE 2019</text>
+<text x="28" y="140" fill="#f3ead9" font-family="Arial,sans-serif" font-size="14">Laura Méndez · Barista</text>
+<text x="28" y="162" fill="#cbb79f" font-family="Arial,sans-serif" font-size="12">cafemontana.co</text>
+</g>
+<g transform="translate(470,300) rotate(3)">
+<rect width="260" height="160" rx="12" fill="#c9893f"/>
+<text x="130" y="72" fill="#3b2418" font-family="Georgia,serif" font-size="26" font-weight="bold" text-anchor="middle">Buen café,</text>
+<text x="130" y="104" fill="#3b2418" font-family="Georgia,serif" font-size="26" font-style="italic" text-anchor="middle">buena montaña.</text>
+</g>
+</svg>

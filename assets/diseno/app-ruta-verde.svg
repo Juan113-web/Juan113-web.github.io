@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<rect width="800" height="500" fill="#e7f4ec"/>
+<circle cx="680" cy="80" r="160" fill="#c8ead6"/>
+<text x="50" y="110" fill="#0f3d2a" font-family="Arial Black,sans-serif" font-weight="900" font-size="44">Ruta Verde</text>
+<text x="52" y="145" fill="#2f6b50" font-family="Arial,sans-serif" font-size="19">App para moverte en bici por la ciudad</text>
+<g font-family="Arial,sans-serif" font-size="15" fill="#0f3d2a">
+<circle cx="62" cy="200" r="8" fill="#1f9d63"/><text x="80" y="205">Rutas seguras por ciclorrutas</text>
+<circle cx="62" cy="235" r="8" fill="#1f9d63"/><text x="80" y="240">Parqueaderos y talleres cercanos</text>
+<circle cx="62" cy="270" r="8" fill="#1f9d63"/><text x="80" y="275">CO₂ ahorrado en cada viaje</text>
+</g>
+<g transform="translate(440,40)">
+<rect width="220" height="440" rx="34" fill="#0f3d2a"/>
+<rect x="10" y="10" width="200" height="420" rx="26" fill="#fff"/>
+<rect x="10" y="10" width="200" height="250" rx="26" fill="#d9efe2"/>
+<path d="M10 120 H210 M10 190 H210 M70 10 V260 M150 10 V260" stroke="#fff" stroke-width="10"/>
+<path d="M45 225 C70 180 90 160 110 140 S160 80 175 55" stroke="#1f9d63" stroke-width="6" fill="none" stroke-linecap="round"/>
+<circle cx="45" cy="225" r="9" fill="#0f3d2a"/><circle cx="175" cy="55" r="11" fill="#ff7a45" stroke="#fff" stroke-width="3"/>
+<text x="26" y="292" fill="#0f3d2a" font-family="Arial Black,sans-serif" font-weight="900" font-size="17">A la universidad</text>
+<text x="26" y="314" fill="#5b7d6c" font-family="Arial,sans-serif" font-size="12">Ciclorruta Cra. 7 · 4,8 km</text>
+<rect x="26" y="330" width="80" height="50" rx="10" fill="#e7f4ec"/><text x="36" y="352" fill="#0f3d2a" font-family="Arial Black,sans-serif" font-weight="900" font-size="16">18 min</text><text x="36" y="370" fill="#5b7d6c" font-family="Arial,sans-serif" font-size="10">tiempo</text>
+<rect x="114" y="330" width="80" height="50" rx="10" fill="#e7f4ec"/><text x="124" y="352" fill="#0f3d2a" font-family="Arial Black,sans-serif" font-weight="900" font-size="16">0,9 kg</text><text x="124" y="370" fill="#5b7d6c" font-family="Arial,sans-serif" font-size="10">CO₂ ahorrado</text>
+<rect x="26" y="392" width="168" height="28" rx="14" fill="#1f9d63"/><text x="110" y="411" fill="#fff" font-family="Arial,sans-serif" font-size="13" font-weight="bold" text-anchor="middle">Iniciar ruta</text>
+</g>
+<g transform="translate(640,250)">
+<rect width="130" height="70" rx="14" fill="#fff" stroke="#c8ead6"/><text x="16" y="30" fill="#5b7d6c" font-family="Arial,sans-serif" font-size="11">Esta semana</text><text x="16" y="54" fill="#0f3d2a" font-family="Arial Black,sans-serif" font-weight="900" font-size="20">42 km</text>
+</g>
+</svg>

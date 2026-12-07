@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<rect width="800" height="500" fill="#101010"/>
+<g transform="translate(470,250) rotate(-12)">
+<g transform="translate(-150,-150)">
+<rect width="300" height="300" rx="24" fill="#1d1d1d"/>
+<g>
+<rect x="14" y="14" width="84" height="84" rx="12" fill="#ff3b30"/><rect x="108" y="14" width="84" height="84" rx="12" fill="#ffcc00"/><rect x="202" y="14" width="84" height="84" rx="12" fill="#34c759"/>
+<rect x="14" y="108" width="84" height="84" rx="12" fill="#007aff"/><rect x="108" y="108" width="84" height="84" rx="12" fill="#fff"/><rect x="202" y="108" width="84" height="84" rx="12" fill="#ff9500"/>
+<rect x="14" y="202" width="84" height="84" rx="12" fill="#34c759"/><rect x="108" y="202" width="84" height="84" rx="12" fill="#ff3b30"/><rect x="202" y="202" width="84" height="84" rx="12" fill="#007aff"/>
+</g></g></g>
+<text x="50" y="110" fill="#ffcc00" font-family="Arial Black,sans-serif" font-weight="900" font-size="20">CUBO LAB</text>
+<text x="50" y="190" fill="#fff" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="66" letter-spacing="-2">-30%</text>
+<text x="50" y="240" fill="#fff" font-family="Arial Black,sans-serif" font-weight="900" font-size="30">en cubos</text>
+<text x="50" y="276" fill="#fff" font-family="Arial Black,sans-serif" font-weight="900" font-size="30">magnéticos</text>
+<text x="52" y="318" fill="#a9a9a9" font-family="Arial,sans-serif" font-size="17">Solo este fin de semana</text>
+<rect x="50" y="360" width="190" height="50" rx="25" fill="#ffcc00"/>
+<text x="145" y="391" fill="#101010" font-family="Arial,sans-serif" font-size="17" font-weight="bold" text-anchor="middle">Comprar ahora</text>
+<text x="52" y="460" fill="#6d6d6d" font-family="Arial,sans-serif" font-size="14">@cubolab.co · Publicación para Instagram</text>
+</svg>
