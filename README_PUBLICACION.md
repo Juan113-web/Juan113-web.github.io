@@ -17,4 +17,4 @@ Sitio estático (HTML y CSS). Publicado en https://juan113-web.github.io
 | Casino Midnight Ingenium | /demos/casino/ (copia del frontend dentro de este sitio) | github.com/Josecatto/Casino-definitivo |
 
 ## Diseño
-Las piezas de `assets/diseno/` (Nova, Ruta Verde, Café Montaña, Sonoro Bogotá y Cubo Lab) son conceptos de práctica con marcas inventadas.
+Las piezas de `assets/diseno/` (Nova y Café Montaña) son conceptos de práctica con marcas inventadas.
