@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="assets/img/favicon.svg">
 <title>Juan · Estudiante de Ingeniería de Software y Diseño Web</title>
 <style>
 :root{--bg:#fafaf7;--surface:#fff;--ink:#14130f;--muted:#5d5a50;--line:#e4e1d6;--acc:#f5a300;--acc-ink:#14130f;--dark:#14130f;--dark-ink:#fafaf7;
@@ -59,7 +60,7 @@ h2{font-size:30px;margin:0 0 6px}h2::after{content:"";display:block;width:56px;h
 .chat span{padding:7px 12px;border-radius:12px;font-size:12px;max-width:75%}
 .chat .a{background:rgba(255,255,255,.18);color:#fff}.chat .b{background:var(--acc);color:#14130f;margin-left:auto}
 .cardlinks{display:flex;gap:14px;margin-top:14px;font-weight:600;font-size:14px}
-.cardlinks a{color:var(--ink);text-decoration-color:var(--acc);text-underline-offset:4px}
+.cardlinks{flex-wrap:wrap;gap:8px}.cardlinks a{text-decoration:none;padding:7px 12px;border-radius:9px;font-size:13.5px}.cardlinks .go{background:var(--acc);color:#14130f}.cardlinks .code{border:1.5px solid currentColor;color:inherit;opacity:.9}.cardlinks a:hover{filter:brightness(1.08)}
 .skills{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .skills h3{font-size:15px;margin:0 0 8px;color:var(--acc)}
 .skills ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:15px}
@@ -67,6 +68,7 @@ h2{font-size:30px;margin:0 0 6px}h2::after{content:"";display:block;width:56px;h
 .band .lead{color:#c8c5b6}
 .band .card{background:#1d1c16;border-color:#34322a;color:var(--dark-ink)}
 .band .meta{color:#b7b4a5}
+.band .chip{background:#2a2820;border-color:#3d3a2e;color:#e9e6da}
 footer{background:var(--dark);color:#c8c5b6;padding:40px 0;text-align:center;font-size:14px}
 footer a{color:var(--acc)}
 @media(min-width:760px){.hero .wrap{grid-template-columns:1.4fr 1fr;align-items:center}}
@@ -75,21 +77,21 @@ footer a{color:var(--acc)}
 </head>
 <body>
 <nav><div class="wrap"><b>Juan<span>.dev</span></b>
-<div class="links"><a href="#sobre-mi">Sobre mí</a><a href="#proyectos">Proyectos</a><a href="#diseno">Diseño</a><a href="#experiencia">Experiencia</a><a href="#habilidades">Habilidades</a><a href="#github">GitHub</a><a href="#contacto">Contacto</a></div></div></nav>
+<div class="links"><a href="#sobre-mi">Sobre mí</a><a href="#proyectos">Proyectos</a><a href="#diseno">Diseño</a><a href="#experiencia">Experiencia</a><a href="#habilidades">Habilidades</a><a href="assets/cv/Hoja_de_vida_Juan_Sebastian_Gutierrez_Mayorga.pdf" target="_blank">Hoja de vida</a><a href="#contacto">Contacto</a></div></div></nav>
 
 <header class="hero"><div class="wrap">
 <div>
 <span class="tag">Juan Sebastian Gutierrez Mayorga · Bogotá</span>
 <h1>Hola, soy <em>Juan</em>.<br>Ingeniería de software con ojo de diseñador.</h1>
 <p>Estudiante de Ingeniería de Software en la Universidad Manuela Beltrán, Técnico en Diseño e Integración Multimedia del SENA. Construyo páginas web, aplicaciones y videojuegos que se ven bien y funcionan mejor.</p>
-<div class="btns"><a class="btn p" href="#proyectos">Ver proyectos</a><a class="btn s" href="https://github.com/Juan113-web?tab=repositories" target="_blank" rel="noopener">Mis repositorios en GitHub</a></div>
+<div class="btns"><a class="btn p" href="#proyectos">Ver proyectos</a><a class="btn s" href="assets/cv/Hoja_de_vida_Juan_Sebastian_Gutierrez_Mayorga.pdf" target="_blank" rel="noopener">Descargar hoja de vida</a><a class="btn s" href="https://github.com/Juan113-web?tab=repositories" target="_blank" rel="noopener">GitHub</a></div>
 </div>
 <div class="me" aria-hidden="true">J</div>
 </div></header>
 
 <section id="sobre-mi"><div class="wrap">
 <h2>Sobre mí</h2>
-<p class="lead">Mezclo dos mundos: el código y el diseño. Me formé como diseñador gráfico en el SENA y hoy estudio Ingeniería de Software, así que puedo pasar de una maqueta en Figma a una interfaz funcional con HTML, CSS, JavaScript y React.</p>
+<p class="lead">Mezclo dos mundos: el código y el diseño. Me formé como diseñador gráfico en el SENA y hoy estudio Ingeniería de Software, así que puedo pasar de una idea visual a una interfaz funcional con HTML, CSS y JavaScript.</p>
 <div class="grid g3">
 <div class="card pad"><h3>Estudiante de ingeniería</h3><p class="meta">Universidad Manuela Beltrán. Proyectos en equipo, calidad de software, ingeniería web y desarrollo de videojuegos con Unity.</p></div>
 <div class="card pad"><h3>Diseño multimedia</h3><p class="meta">Técnico en Diseño e Integración Multimedia (SENA): composición, tipografía, color e identidad visual aplicados a interfaces y piezas digitales.</p></div>
@@ -97,52 +99,41 @@ footer a{color:var(--acc)}
 </div></div></section>
 
 <section id="proyectos" class="band"><div class="wrap">
-<h2>Proyectos destacados</h2>
-<p class="lead">Los trabajos que mejor me representan. Abre cada demo directamente en esta página.</p>
+<h2>Proyectos</h2>
+<p class="lead">Todo lo que está en mi GitHub. En cada tarjeta puedes abrir la aplicación funcionando o ir directo al código.</p>
 <div class="grid g3">
+<article class="card"><div class="pv" style="background:#15203b"><div style="position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(-45deg,#f2b705 0 10px,#e0a800 10px 20px)"></div><div class="win" style="top:26px"><b style="font-size:13px">Bogotá ┄┄┄┄┄● Medellín</b><div style="margin-top:6px;color:#666">Caja pequeña · LP-0000D1</div><div style="margin-top:10px"><b>20 USD</b> <span style="background:#dcf4e7;color:#0b6b43;padding:1px 8px;border-radius:99px">Disponible</span></div><div style="margin-top:12px"><b style="font-size:13px">Cali ┄┄┄┄┄┄● Quito</b></div></div></div><div class="pad"><h3>Lapticon</h3><div class="meta">Portal de encomiendas · Web app</div><p class="meta">Registro, filtros y seguimiento de encomiendas entre ciudades, con login de Firebase, API en Render, modo oscuro, exportación a CSV y modo demo sin cuenta.</p><div class="chips"><span class="chip">JavaScript</span><span class="chip">Firebase</span><span class="chip">API REST</span></div><div class="cardlinks"><a class="go" href="https://juan113-web.github.io/lapticon/" target="_blank" rel="noopener">▶ Abrir demo</a><a class="code" href="https://github.com/Juan113-web/lapticon" target="_blank" rel="noopener">Ver código en GitHub</a></div></div></article>
 
-<article class="card"><div class="pv fin"><div class="win"><i></i><i></i><i></i><div style="margin-top:8px"><b>Mis Finanzas</b></div><div>Balance del mes</div><div class="bar" style="width:80%"></div><div class="bar" style="width:55%;background:#f5a300"></div><div class="bar" style="width:30%;background:#c22"></div></div></div>
-<div class="pad"><h3>Mis Finanzas</h3><div class="meta">Proyecto de semestre · Estándares y Métricas + Ingeniería Web</div>
-<p class="meta">Aplicación web para llevar el control de ingresos y gastos personales, desarrollada con estándares de calidad y plan de pruebas.</p>
-<div class="chips"><span class="chip">Web</span><span class="chip">Calidad de software</span><span class="chip">Trabajo en equipo</span></div>
-<div class="cardlinks"><a href="https://github.com/Josecatto/mis-finanzas" target="_blank" rel="noopener">Ver repositorio →</a><a href="finanzas.html">Abrir demo →</a></div></div></article>
+<article class="card"><div class="pv fin"><div class="win"><i></i><i></i><i></i><div style="margin-top:8px"><b>Mis Finanzas</b></div><div>Balance del mes</div><div class="bar" style="width:80%"></div><div class="bar" style="width:55%;background:#f5a300"></div><div class="bar" style="width:30%;background:#c22"></div></div></div><div class="pad"><h3>Mis Finanzas</h3><div class="meta">Proyecto de semestre · UMB · con Jose Navia</div><p class="meta">Control de ingresos y gastos con presupuestos por categoría, alertas, gráficas y plan de pruebas. Usuario demo: demo@finanzas.com / clave1234.</p><div class="chips"><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">SQLite</span><span class="chip">Chart.js</span></div><div class="cardlinks"><a class="go" href="https://juan113-web.github.io/mis-finanzas/login.html" target="_blank" rel="noopener">▶ Abrir demo</a><a class="code" href="https://github.com/Juan113-web/mis-finanzas" target="_blank" rel="noopener">Ver código en GitHub</a></div></div></article>
 
-<article class="card"><div class="pv game"><div class="moon"></div><div class="hp"></div>
-<div class="tree" style="left:8%"></div><div class="tree" style="left:22%;bottom:46%"></div><div class="tree" style="left:68%"></div><div class="tree" style="left:82%;bottom:46%"></div><div class="fire"></div><div class="portal"></div></div>
-<div class="pad"><h3>El Reino de las Sombras</h3><div class="meta">Videojuego 3D · Unity 2022.3 LTS · Guía 9</div>
-<p class="meta">Prototipo de acción en tercera persona: Ian enfrenta a El Vigilante en el Bosque del Miedo con ataque, esquiva y parry, cofre, portal con teletransporte, fuego, lluvia y soporte para mando.</p>
-<div class="chips"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Animaciones Humanoid</span><span class="chip">Gamepad</span></div>
-<div class="cardlinks"><a href="reino.html">Jugar mini demo →</a><a href="https://github.com/Juan113-web?tab=repositories" target="_blank" rel="noopener">Código →</a></div></div></article>
+<article class="card"><div class="pv game"><div class="moon"></div><div class="hp"></div><div class="tree" style="left:8%"></div><div class="tree" style="left:22%;bottom:46%"></div><div class="tree" style="left:68%"></div><div class="tree" style="left:82%;bottom:46%"></div><div class="fire"></div><div class="portal"></div></div><div class="pad"><h3>El Reino de las Sombras</h3><div class="meta">Videojuego 3D · Unity + versión web</div><p class="meta">Acción en tercera persona: Ian enfrenta a El Vigilante en el Bosque del Miedo con ataque, esquiva, parry, portal y soporte para mando.</p><div class="chips"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Three.js</span></div><div class="cardlinks"><a class="go" href="https://juan113-web.github.io/El-Reino-de-las-Sombras/" target="_blank" rel="noopener">▶ Jugar en el navegador</a><a class="code" href="https://github.com/Juan113-web/El-Reino-de-las-Sombras" target="_blank" rel="noopener">Ver código en GitHub</a></div></div></article>
 
-<article class="card"><div class="pv ai"><div class="chat"><span class="a">Cuéntame sobre tu experiencia con React.</span><span class="b">Claro, trabajé en…</span><span class="a">¿Cómo manejas los plazos ajustados?</span></div></div>
-<div class="pad"><h3>Simulador de objeciones</h3><div class="meta">Web app · JavaScript</div>
-<p class="meta">Práctica interactiva para responder objeciones de clientes en una llamada de ventas, con retroalimentación y puntaje.</p>
-<div class="chips"><span class="chip">JavaScript</span><span class="chip">Ventas</span><span class="chip">UX</span></div>
-<div class="cardlinks"><a href="objeciones.html">Abrir demo →</a></div></div></article>
+<article class="card"><div class="pv"><img src="assets/img/pixelforge.jpg" alt="Captura del sitio PixelForge Studio" style="width:100%;height:100%;object-fit:cover;object-position:top"></div><div class="pad"><h3>PixelForge Studio</h3><div class="meta">Taller integrador HTML5 y CSS</div><p class="meta">Sitio de una página para un estudio de diseño ficticio: estructura semántica, Flexbox, diseño responsivo y validación W3C.</p><div class="chips"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Responsive</span></div><div class="cardlinks"><a class="go" href="https://juan113-web.github.io/taller-html5-css-pixelforge/" target="_blank" rel="noopener">▶ Abrir demo</a><a class="code" href="https://github.com/Juan113-web/taller-html5-css-pixelforge" target="_blank" rel="noopener">Ver código en GitHub</a></div></div></article>
+
+<article class="card"><div class="pv" style="background:linear-gradient(160deg,#0e4a7a,#53a7d8)"><div class="win"><b>Planea tu viaje</b><div style="margin-top:6px;border:1px solid #ccc;border-radius:4px;padding:3px 6px;color:#777">Ciudad: Cartagena</div><div style="margin-top:10px;font-size:22px;font-weight:800">☀ 31 °C</div><div style="color:#666">Viento 14 km/h</div></div></div><div class="pad"><h3>Planea tu viaje</h3><div class="meta">Guía 6 · Ingeniería Web I</div><p class="meta">Formulario con validación en tiempo real y consulta del clima de cualquier ciudad con la API de Open-Meteo.</p><div class="chips"><span class="chip">JavaScript</span><span class="chip">Fetch API</span><span class="chip">async/await</span></div><div class="cardlinks"><a class="go" href="https://juan113-web.github.io/guia06-dom-fetch/index%20(1).html" target="_blank" rel="noopener">▶ Abrir demo</a><a class="code" href="https://github.com/Juan113-web/guia06-dom-fetch" target="_blank" rel="noopener">Ver código en GitHub</a></div></div></article>
+
+<article class="card"><div class="pv" style="background:linear-gradient(135deg,#123d2a,#2f8f5b)"><div class="win"><b>Country Explorer</b><div style="margin-top:6px;border:1px solid #ccc;border-radius:4px;padding:3px 6px;color:#777">Buscar país: Colombia</div><div style="margin-top:8px">🇨🇴 <b>Colombia</b> · Bogotá</div><div style="color:#666">América del Sur · COP</div></div></div><div class="pad"><h3>Country Explorer</h3><div class="meta">Taller Debug Squad · UMB</div><p class="meta">Buscador de países que consume una API, manipula el DOM y maneja código asíncrono y errores.</p><div class="chips"><span class="chip">JavaScript</span><span class="chip">DOM</span><span class="chip">Fetch API</span></div><div class="cardlinks"><a class="go" href="https://juan113-web.github.io/country-explorer/" target="_blank" rel="noopener">▶ Abrir demo</a><a class="code" href="https://github.com/Juan113-web/country-explorer" target="_blank" rel="noopener">Ver código en GitHub</a></div></div></article>
+
 </div>
-
-<h3 style="margin:40px 0 14px;font-size:20px">Más trabajos</h3>
+<h3 style="margin:40px 0 14px;font-size:20px">Repositorios de estudio</h3>
 <div class="grid g2">
-<div class="card pad"><h3>CubeTimer</h3><p class="meta">Cronómetro para cubo Rubik con mezclas aleatorias, mejor tiempo y promedio de 5. Funciona con teclado y pantalla táctil.</p><div class="chips"><span class="chip">JavaScript</span><span class="chip">Web app</span></div><div class="cardlinks"><a href="cubo-timer.html" target="_blank" rel="noopener">Abrir demo →</a></div></div>
-<div class="card pad"><h3>Simulador de entrevistas con IA</h3><p class="meta">Plataforma web en equipo que simula entrevistas de trabajo con inteligencia artificial para practicar y recibir retroalimentación.</p><div class="chips"><span class="chip">IA</span><span class="chip">Web</span><span class="chip">Equipo de 5</span></div><div class="cardlinks"><a href="entrevista.html">Abrir demo →</a><a href="#github">Ver repositorios →</a></div></div>
-<div class="card pad"><h3>Country Explorer</h3><p class="meta">Taller “Debug Squad”: página que consume una API con fetch, manipula el DOM y maneja código asíncrono.</p><div class="chips"><span class="chip">JavaScript</span><span class="chip">DOM</span><span class="chip">Fetch API</span></div><div class="cardlinks"><a href="country-explorer.html">Abrir demo →</a><a href="#github">Ver repositorios →</a></div></div>
-<div class="card pad"><h3>Casino definitivo</h3><p class="meta">Proyecto desarrollado en pareja junto con Guía 6 de calidad de software.</p><div class="chips"><span class="chip">Equipo</span><span class="chip">Calidad</span></div><div class="cardlinks"><a href="casino.html">Abrir demo →</a><a href="#github">Ver repositorios →</a></div></div>
+<div class="card pad"><h3>Arquitecturas resilientes: Circuit Breaker</h3><p class="meta">Repositorio sobre el patrón Circuit Breaker para sistemas tolerantes a fallos.</p><div class="chips"><span class="chip">Arquitectura de software</span></div><div class="cardlinks"><a class="code" href="https://github.com/Juan113-web/arquitecturas-resilientes-circuit-breaker" target="_blank" rel="noopener">Ver en GitHub</a></div></div>
+<div class="card pad"><h3>Study</h3><p class="meta">Apuntes y ejercicios de Python para repasar y reforzar lo aprendido.</p><div class="chips"><span class="chip">Python</span></div><div class="cardlinks"><a class="code" href="https://github.com/Juan113-web/Study" target="_blank" rel="noopener">Ver en GitHub</a></div></div>
 </div>
-<p class="meta" style="margin-top:20px">Todos los repositorios: <a href="https://github.com/Juan113-web?tab=repositories" target="_blank" rel="noopener" style="color:var(--acc)">github.com/Juan113-web</a></p>
+<p class="meta" style="margin-top:20px">Perfil completo: <a href="https://github.com/Juan113-web?tab=repositories" target="_blank" rel="noopener" style="color:var(--acc)">github.com/Juan113-web</a></p>
 </div></section>
 
 <section id="diseno"><div class="wrap">
-<h2>Mi lado de diseñador gráfico</h2>
-<p class="lead">Piezas conceptuales y ejercicios de diseño: cada interfaz que desarrollo parte de jerarquía visual, tipografía y color.</p>
-<div class="grid g3">
-<div class="card"><div class="pv web"><div class="win"><i></i><i></i><i></i><div style="margin-top:10px;font-size:16px;font-weight:800">Landing page</div><div class="bar" style="background:#14130f;width:60%"></div><div class="bar" style="background:#ccc;width:90%"></div></div></div><div class="pad"><h3>Diseño web e interfaces</h3><p class="meta">Landing pages, UI y UX pensadas para convertir visitas en personas interesadas.</p></div></div>
-<div class="card"><svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice" width="100%" height="190"><rect width="300" height="190" fill="#2b1055"/><circle cx="150" cy="80" r="52" fill="#f5a300"/><g fill="#ff6b9a"><rect x="40" y="130" width="14" height="40"/><rect x="62" y="115" width="14" height="55"/><rect x="84" y="140" width="14" height="30"/><rect x="202" y="120" width="14" height="50"/><rect x="224" y="135" width="14" height="35"/><rect x="246" y="110" width="14" height="60"/></g><text x="150" y="182" fill="#fff" font-family="Arial Black,sans-serif" font-size="18" text-anchor="middle">FESTIVAL URBANO</text></svg><div class="pad"><h3>Afiche · Festival Urbano</h3><p class="meta">Concepto de afiche: formas geométricas, contraste cálido y tipografía de impacto.</p></div></div>
-<div class="card"><video src="assets/caliope-logo.mp4" poster="assets/caliope-poster.jpg" autoplay muted loop playsinline preload="auto" width="100%" height="190" style="display:block;height:190px;object-fit:cover;background:#000"></video><div class="pad"><h3>Animación de logo · Caliope Studios</h3><p class="meta">Motion graphics e identidad visual: animación de logotipo en dorado sobre negro.</p></div></div>
+<h2>Diseño y motion graphics</h2>
+<p class="lead">Mi formación en el SENA se nota en cada interfaz: jerarquía, tipografía y color.</p>
+<div class="grid g2">
+<div class="card"><video src="assets/caliope-logo.mp4" poster="assets/caliope-poster.jpg" autoplay muted loop playsinline preload="auto" style="display:block;width:100%;height:220px;object-fit:cover;background:#000"></video><div class="pad"><h3>Animación de logo · Caliope Studios</h3><p class="meta">Motion graphics e identidad visual: animación de logotipo en dorado sobre negro.</p></div></div>
 </div></div></section>
 
 <section id="experiencia" class="band"><div class="wrap">
 <h2>Experiencia y formación</h2><p class="lead">Mi recorrido hasta hoy.</p>
 <div class="tl">
+<div class="it"><h3>Asesor de ventas por call center · GPN (campaña Claro)</h3><div class="meta">Actualidad</div><ul><li>Asesoría comercial telefónica de productos y servicios de tecnología y telecomunicaciones.</li><li>Identificación de necesidades y manejo de objeciones durante la venta.</li></ul></div>
 <div class="it"><h3>Asesor Comercial Call Center · IBR Latam</h3><div class="meta">May. 2026 – Jul. 2026</div><ul><li>Asesoría comercial por llamada: planes y servicios de telecomunicaciones.</li><li>Manejo de objeciones, identificación de necesidades y seguimiento a clientes potenciales.</li><li>Registro en CRM y cumplimiento de indicadores de desempeño.</li></ul></div>
 <div class="it"><h3>Asesor Comercial · Tienda especializada en cubos Rubik</h3><div class="meta">Dic. 2025 – Ene. 2026</div><ul><li>Asesoría personalizada sobre productos especializados.</li><li>Manejo de caja, control básico de inventario y ventas.</li></ul></div>
 <div class="it"><h3>Mesero y Auxiliar de Mesa · La Gran Parrilla Boyacense</h3><div class="meta">Ene. 2025 – Jun. 2025</div><ul><li>Atención directa en un restaurante de alto flujo y coordinación con cocina.</li></ul></div>
@@ -153,29 +144,18 @@ footer a{color:var(--acc)}
 <section id="habilidades"><div class="wrap">
 <h2>Habilidades</h2><p class="lead">Lo que uso y sigo aprendiendo.</p>
 <div class="skills">
-<div class="card pad"><h3>Desarrollo</h3><ul><li>HTML y CSS</li><li>JavaScript (DOM, fetch, async)</li><li>React básico</li><li>C# con Unity</li></ul></div>
+<div class="card pad"><h3>Desarrollo</h3><ul><li>HTML y CSS</li><li>JavaScript (DOM, fetch, async)</li><li>Node.js y Express (básico)</li><li>C# con Unity</li><li>Python (básico)</li></ul></div>
 <div class="card pad"><h3>Diseño</h3><ul><li>UI y UX</li><li>Diseño de landing pages</li><li>Tipografía y color</li><li>Identidad visual</li></ul></div>
 <div class="card pad"><h3>Herramientas</h3><ul><li>Git y GitHub</li><li>Unity 3D</li><li>Pruebas y estándares de calidad</li><li>Word, Excel y PowerPoint</li><li>Inglés nivel B1</li></ul></div>
 <div class="card pad"><h3>Personales</h3><ul><li>Creatividad y atención al detalle</li><li>Comunicación y ventas</li><li>Trabajo en equipo</li><li>Orientación a resultados</li></ul></div>
 </div></div></section>
 
-<section id="github"><div class="wrap">
-<h2>Vista directa a GitHub</h2>
-<p class="lead">Mis repositorios públicos, cargados en vivo desde GitHub. Haz clic en cualquiera para ver su código.</p>
-<div class="btns" style="margin-bottom:22px"><a class="btn p" href="https://github.com/Juan113-web?tab=repositories" target="_blank" rel="noopener">Ver todos mis repositorios →</a><a class="btn" style="color:var(--ink)" href="https://github.com/Juan113-web" target="_blank" rel="noopener">Mi perfil de GitHub</a></div>
-<div class="grid g3" id="repos"><div class="card pad meta">Cargando repositorios…</div></div>
-</div></section>
 <footer id="contacto"><div class="wrap">
 <h2 style="color:#fff;display:inline-block;text-align:left">¿Trabajamos juntos?</h2>
 <p>Escríbeme a <a href="mailto:sebgutierrez11@gmail.com">sebgutierrez11@gmail.com</a> · <a href="tel:+573241559371">324 155 9371</a><br>o revisa mi código y mis proyectos en GitHub.</p>
-<p><a class="btn p" style="color:#14130f" href="https://github.com/Juan113-web?tab=repositories" target="_blank" rel="noopener">github.com/Juan113-web</a></p>
+<p class="btns" style="justify-content:center"><a class="btn p" style="color:#14130f" href="assets/cv/Hoja_de_vida_Juan_Sebastian_Gutierrez_Mayorga.pdf" target="_blank" rel="noopener">Descargar hoja de vida (PDF)</a><a class="btn s" href="https://github.com/Juan113-web?tab=repositories" target="_blank" rel="noopener">github.com/Juan113-web</a></p>
 <p>© 2026 Juan Sebastian Gutierrez Mayorga · Bogotá, Colombia</p>
 </div></footer>
-<script>
-(async()=>{const box=document.getElementById("repos");const esc=t=>String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-try{const r=await fetch("https://api.github.com/users/Juan113-web/repos?sort=updated&per_page=12");if(!r.ok)throw 0;const d=(await r.json()).filter(x=>!x.fork&&x.name.toLowerCase()!=="juan113-web.github.io");
-if(!d.length)throw 0;box.innerHTML=d.map(x=>'<a class="card pad" style="text-decoration:none;display:block" href="'+esc(x.html_url)+'" target="_blank" rel="noopener"><h3>'+esc(x.name)+'</h3><p class="meta">'+esc(x.description||"Repositorio de código")+'</p><div class="chips">'+(x.language?'<span class="chip">'+esc(x.language)+'</span>':"")+'<span class="chip">Actualizado '+esc((x.pushed_at||"").slice(0,10))+'</span></div><div class="cardlinks"><span style="color:var(--acc)">Ver en GitHub →</span></div></a>').join("")}
-catch(e){box.innerHTML='<div class="card pad meta">No se pudieron cargar los repositorios ahora mismo. Usa el botón “Ver todos mis repositorios”.</div>'}})();
-</script>
+
 </body>
 </html>
